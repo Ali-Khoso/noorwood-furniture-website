@@ -1,26 +1,69 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #101c18;
+  --color-pine: #1b2d26;
+  --color-moss: #52635a;
+  --color-mist: #eaeeea;
+  --color-line: #ccd4cd;
+  --color-noor: #f4c768;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, input[type="range"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+  ::selection { background: var(--color-noor); color: var(--color-ink); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+@utility section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+@utility title { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+
+/* ---------- Daylight control ---------- */
+.light-room { --day: 0.5; --cool: 0; --warm: 0; --night: 0; }
+.light-room .photo { filter: brightness(calc(1.12 - var(--night) * 0.1)) saturate(calc(1 - var(--cool) * 0.3 + var(--warm) * 0.15)); }
+.light-room .cool { background: #6d93b8; mix-blend-mode: soft-light; opacity: calc(var(--cool) * 0.85); }
+.light-room .warm { background: linear-gradient(100deg, #ff9d3c, #ffcf7a 60%, #d9662b); mix-blend-mode: soft-light; opacity: calc(var(--warm) * 0.8); }
+.light-room .night { background: radial-gradient(60% 70% at 52% 42%, #ffd695 0%, #a07d58 45%, #2a3540 100%); mix-blend-mode: multiply; opacity: calc(var(--night) * 0.85); }
+.light-room .beam {
+  inset: -20% -40%;
+  background: linear-gradient(112deg, transparent 38%, #fff3d2 44%, #fff3d2 49%, transparent 50%, transparent 52%, #fff3d2 53%, #fff3d2 59%, transparent 66%);
+  mix-blend-mode: soft-light;
+  opacity: calc((1 - var(--night)) * 0.75);
+  transform: translateX(calc((0.5 - var(--day)) * 70%));
+}
+
+.day-range { appearance: none; width: 100%; height: 28px; background: transparent; }
+.day-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #8fb0cc, #fff6df 35%, #ffb655 72%, #37506b); }
+.day-range::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #8fb0cc, #fff6df 35%, #ffb655 72%, #37506b); }
+.day-range::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: var(--color-noor); border: 0; box-shadow: 0 0 0 6px rgb(244 199 104 / 0.25), 0 0 28px 6px rgb(244 199 104 / 0.45); }
+.day-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--color-noor); border: 0; box-shadow: 0 0 0 6px rgb(244 199 104 / 0.25), 0 0 28px 6px rgb(244 199 104 / 0.45); }
+
+/* ---------- Gentle scroll motion. No JavaScript, visible without support ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
   }
 }
+@keyframes rise { from { opacity: 0.15; translate: 0 36px; } }
+@keyframes drift { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.14) translateY(4%); } }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
