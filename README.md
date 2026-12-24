@@ -21,6 +21,17 @@ On a phone:
 
 <img src="screenshots/09-mobile-home.jpg" alt="Mobile home" width="240"> <img src="screenshots/10-mobile-piece.jpg" alt="Mobile piece" width="240">
 
+## Download the project
+
+**Clone it with Git:**
+
+```bash
+git clone https://github.com/Ali-Khoso/noorwood-furniture-website.git
+cd noorwood-furniture-website
+```
+
+**Or download it without Git:** click the green **Code** button at the top of this page, choose **Download ZIP**, extract it and open the `noorwood-furniture-website-main` folder.
+
 ## Run it
 
 Needs Node.js 20.9 or newer.
