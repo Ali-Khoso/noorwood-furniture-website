@@ -35,5 +35,5 @@ Open http://localhost:3000. For a production build, run `npm run build` and then
 
 - Replace `hello@noorwood.example` in `lib/site.ts`. It is a placeholder.
 - Prices, sizes, lead times and workshop details are invented sample content.
-- Set `NEXT_PUBLIC_SITE_URL` to the live address, so the sitemap and link previews are correct.
+- On Vercel the site address is picked up on its own. On another host, set `NEXT_PUBLIC_SITE_URL` so the sitemap and link previews are correct.
 - Keep the `/credits` page while the current photos are in use. Their Creative Commons licences require it.

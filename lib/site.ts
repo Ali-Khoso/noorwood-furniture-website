@@ -1,7 +1,10 @@
+/** Set by Vercel during the build, without https://. */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 /** Studio details. Replace the email and city with real ones before launch. */
 export const site = {
   name: "Noorwood",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
   email: "hello@noorwood.example",
   city: "Lahore, Pakistan",
   description:
